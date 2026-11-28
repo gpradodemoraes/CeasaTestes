@@ -1,7 +1,6 @@
 $EXEC="C:\Users\gprad\AppData\Roaming\testing\consolidado\ceasahelper.exe"
 $FOLDER_INPUT="C:\Users\gprad\AppData\Roaming\testing\inputdata"
 
-
 $tmp = [System.IO.Path]::GetTempPath()
 $name = (New-Guid).ToString("N")
 $FOLDER_OUTPUT=(Join-Path $tmp $name)
@@ -13,9 +12,9 @@ Write-Output "OUTPUT:     $FOLDER_OUTPUT"
 $old_location=(Get-Location).ToString()
 Set-Location -Path $FOLDER_OUTPUT
 
-# & $EXEC --action calcular_somas --file "$(Join-Path $FOLDER_INPUT numeros.txt)" --MIN 10000.00 --MAX 12000
-# 
-# & $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)"
+& $EXEC --action calcular_somas --file "$(Join-Path $FOLDER_INPUT numeros.txt)" --MIN 10000.00 --MAX 12000
+ 
+& $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)"
 
 & "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT 2026_09_depositos_judiciais.7z)"
 
