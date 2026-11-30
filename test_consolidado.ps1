@@ -13,7 +13,7 @@ if(-Not(Test-Path -Path $EXEC -PathType Leaf)) {
 
 $FOLDER_INPUT="$ENV:APPDATA\repo\CeasaTestes\inputdata"
 
-$LISTA_TESTES="calcular_somas","parse_txt","depositos_judiciais","recibo_de_ferias"
+$lista_obj=$(Get-Content .\lista_de_testes.json | ConvertFrom-Json)
 
 $tmp = [System.IO.Path]::GetTempPath()
 $name = (New-Guid).ToString("N")
@@ -28,7 +28,7 @@ Set-Location -Path $FOLDER_OUTPUT
 
 & $EXEC
 
-foreach($t in $LISTA_TESTES) {
+foreach($t in $lista_obj.lista) {
 	Write-Host "=> $t"
 	switch($t) {
 		("calcular_somas") {
