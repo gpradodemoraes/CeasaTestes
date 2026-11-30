@@ -47,6 +47,12 @@ foreach($t in $lista_obj.lista) {
 			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT RECIBOS_DE_FERIAS.7z)"
 			& $EXEC --action recibo_de_ferias --directory "$(Join-Path $FOLDER_OUTPUT RECIBOS_DE_FERIAS)"
 		}
+		("folha_de_pagamento") {
+			& $EXEC --action folha_de_pagamento `
+			--file "$(Join-Path $FOLDER_INPUT folha "FOLHA MATRIZ setembro 2026.pdf")" `
+			--file "$(Join-Path $FOLDER_INPUT folha "FOLHA FILIAL setembro 2026.pdf")" `
+			--periodo 30092026
+		}
 	}
 }
 
