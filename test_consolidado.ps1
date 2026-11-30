@@ -53,6 +53,14 @@ foreach($t in $lista_obj.lista) {
 			--file "$(Join-Path $FOLDER_INPUT folha "FOLHA FILIAL setembro 2026.pdf")" `
 			--periodo 30092026
 		}
+		("mapa") {
+			& $EXEC --action mapa `
+			--file "$(Join-Path $FOLDER_INPUT mapa "Base Conciliação áéíóú 1000 outubro 2026.xlsx")" `
+			--file "$(Join-Path $FOLDER_INPUT mapa "Balancete Resumo áéíóú 1000 outubro 10 2026.xlsx")" `
+			--mes 10 `
+			--ano 2026 `
+			--filial 1000
+		}
 	}
 }
 
