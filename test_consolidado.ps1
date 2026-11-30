@@ -61,6 +61,10 @@ foreach($t in $lista_obj.lista) {
 			--ano 2026 `
 			--filial 1000
 		}
+		("renomeia_danfes") {
+			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT notasDANFE.7z)"
+			& $EXEC --action renomeia_danfes --directory "$(Join-Path $FOLDER_OUTPUT notasDANFE)"
+		}
 	}
 }
 
