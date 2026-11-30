@@ -68,6 +68,11 @@ foreach($t in $lista_obj.lista) {
 		("carimbo") {
 			& $EXEC --action carimbo --file "$(Join-Path $FOLDER_INPUT carimbo "CARIMBO PA.xlsx")"
 		}
+		("provisoes") {
+			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT provisoes.7z)"
+			& $EXEC --action provisoes --directory provisoes
+			& $EXEC --action provisoes  --output estudo --directory provisoes
+		}
 	}
 }
 
