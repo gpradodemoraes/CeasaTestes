@@ -65,6 +65,9 @@ foreach($t in $lista_obj.lista) {
 			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT notasDANFE.7z)"
 			& $EXEC --action renomeia_danfes --directory "$(Join-Path $FOLDER_OUTPUT notasDANFE)"
 		}
+		("carimbo") {
+			& $EXEC --action carimbo --file "$(Join-Path $FOLDER_INPUT carimbo "CARIMBO PA.xlsx")"
+		}
 	}
 }
 
