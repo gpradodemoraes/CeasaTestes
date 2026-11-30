@@ -1,5 +1,17 @@
-$EXEC="C:\Users\gprad\AppData\Roaming\testing\consolidado\ceasahelper.exe"
-$FOLDER_INPUT="C:\Users\gprad\AppData\Roaming\testing\inputdata"
+param (
+    [Parameter(Mandatory=$true)]
+    # Path completo do executável
+    [string]$EXEC
+)
+
+Write-Host "HELLO EXEC: ", $EXEC
+
+if(-Not(Test-Path -Path $EXEC -PathType Leaf)) {
+	Write-Host "$EXEC is NOT a file"
+	exit 1
+}
+
+$FOLDER_INPUT="$ENV:APPDATA\repo\CeasaTestes\inputdata"
 
 $tmp = [System.IO.Path]::GetTempPath()
 $name = (New-Guid).ToString("N")
