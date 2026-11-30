@@ -73,6 +73,12 @@ foreach($t in $lista_obj.lista) {
 			& $EXEC --action provisoes --directory provisoes
 			& $EXEC --action provisoes  --output estudo --directory provisoes
 		}
+		("pdc_parseexcel_PA") {
+			& $EXEC --action pdc --pdcvenue PA --pdcaction PARSE_EXCEL --file "$(Join-Path $FOLDER_INPUT PDC "Prestação Contas Alim. Escolar - Out 26.xlsx")"
+		}
+		("pdc_parseexcel_PB") {
+			& $EXEC --action pdc --pdcvenue PB --pdcaction PARSE_EXCEL --file "$(Join-Path $FOLDER_INPUT PDC PDCHELPER_BANCO_DE_ALIMENTOS.xlsx)"
+		}
 	}
 }
 
