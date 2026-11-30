@@ -1,7 +1,9 @@
 param (
     [Parameter(Mandatory=$true)]
     # Path completo do executável
-    [string]$EXEC
+    [string]$EXEC,
+    # Path da lista de testes
+	[string]$lista_json_file='.\lista_de_testes.json'
 )
 
 Write-Host "HELLO EXEC: ", $EXEC
@@ -13,7 +15,7 @@ if(-Not(Test-Path -Path $EXEC -PathType Leaf)) {
 
 $FOLDER_INPUT="$ENV:APPDATA\repo\CeasaTestes\inputdata"
 
-$lista_obj=$(Get-Content .\lista_de_testes.json | ConvertFrom-Json)
+$lista_obj=$(Get-Content $lista_json_file | ConvertFrom-Json)
 
 $tmp = [System.IO.Path]::GetTempPath()
 $name = (New-Guid).ToString("N")
