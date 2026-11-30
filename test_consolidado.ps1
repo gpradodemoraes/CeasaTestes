@@ -13,6 +13,8 @@ if(-Not(Test-Path -Path $EXEC -PathType Leaf)) {
 
 $FOLDER_INPUT="$ENV:APPDATA\repo\CeasaTestes\inputdata"
 
+$LISTA_TESTES="calcular_somas","parse_txt","depositos_judiciais","recibo_de_ferias"
+
 $tmp = [System.IO.Path]::GetTempPath()
 $name = (New-Guid).ToString("N")
 $FOLDER_OUTPUT=(Join-Path $tmp $name)
@@ -26,18 +28,25 @@ Set-Location -Path $FOLDER_OUTPUT
 
 & $EXEC
 
-# & $EXEC --action calcular_somas --file "$(Join-Path $FOLDER_INPUT numeros.txt)" --MIN 10000.00 --MAX 12000
- 
-# & $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)"
-
-# & "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT 2026_09_depositos_judiciais.7z)"
-
-
-# & $EXEC --action depositos_judiciais --directory "$(Join-Path $FOLDER_OUTPUT  2026_09_depositos_judiciais)"
-
-& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT RECIBOS_DE_FERIAS.7z)"
-
-& $EXEC --action recibo_de_ferias --directory "$(Join-Path $FOLDER_OUTPUT RECIBOS_DE_FERIAS)"
+foreach($t in $LISTA_TESTES) {
+	Write-Host "=> $t"
+	switch($t) {
+		("calcular_somas") {
+			& $EXEC --action calcular_somas --file "$(Join-Path $FOLDER_INPUT numeros.txt)" --MIN 10000.00 --MAX 12000
+		}
+		("parse_txt") {
+			& $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)"
+		}
+		("depositos_judiciais") {
+			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT 2026_09_depositos_judiciais.7z)"
+			& $EXEC --action depositos_judiciais --directory "$(Join-Path $FOLDER_OUTPUT  2026_09_depositos_judiciais)"			
+		}
+		("recibo_de_ferias") {
+			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT RECIBOS_DE_FERIAS.7z)"
+			& $EXEC --action recibo_de_ferias --directory "$(Join-Path $FOLDER_OUTPUT RECIBOS_DE_FERIAS)"
+		}
+	}
+}
 
 Set-Location -Path $old_location
 
