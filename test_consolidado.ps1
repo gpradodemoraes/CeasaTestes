@@ -17,8 +17,8 @@ $FOLDER_INPUT="$ENV:APPDATA\repo\CeasaTestes\inputdata"
 $lista_obj=$(Get-Content $lista_json_file | ConvertFrom-Json)
 
 $tmp = [System.IO.Path]::GetTempPath()
-$name = (New-Guid).ToString("N")
-$FOLDER_OUTPUT=(Join-Path $tmp $name)
+$output_name_dir = (New-Guid).ToString("N")
+$FOLDER_OUTPUT=(Join-Path $tmp $output_name_dir)
 $STREAM_OUTPUT=(Join-Path $FOLDER_OUTPUT output.txt)
 New-Item -ItemType Directory -Path $FOLDER_OUTPUT
 
@@ -38,15 +38,15 @@ foreach($t in $lista_obj.lista) {
 			& $EXEC --action calcular_somas --file "$(Join-Path $FOLDER_INPUT numeros.txt)" --MIN 10000.00 --MAX 12000 >> $STREAM_OUTPUT
 		}
 		("parse_txt") {
-			& $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)" >> $STREAM_OUTPUT
+			(& $EXEC --action parse_txt --file "$(Join-Path $FOLDER_INPUT divisao_txt 2026-07 FOL.txt)") -replace $output_name_dir, "OUTPUT_COMMON_NAME" >> $STREAM_OUTPUT
 		}
 		("depositos_judiciais") {
 			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT 2026_09_depositos_judiciais.7z)" >> $STREAM_OUTPUT
-			& $EXEC --action depositos_judiciais --directory "$(Join-Path $FOLDER_OUTPUT  2026_09_depositos_judiciais)" >> $STREAM_OUTPUT
+			(& $EXEC --action depositos_judiciais --directory "$(Join-Path $FOLDER_OUTPUT  2026_09_depositos_judiciais)") -replace $output_name_dir, "OUTPUT_COMMON_NAME" >> $STREAM_OUTPUT
 		}
 		("recibo_de_ferias") {
 			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT RECIBOS_DE_FERIAS.7z)" >> $STREAM_OUTPUT
-			& $EXEC --action recibo_de_ferias --directory "$(Join-Path $FOLDER_OUTPUT RECIBOS_DE_FERIAS)" >> $STREAM_OUTPUT
+			(& $EXEC --action recibo_de_ferias --directory "$(Join-Path $FOLDER_OUTPUT RECIBOS_DE_FERIAS)") -replace $output_name_dir, "OUTPUT_COMMON_NAME" >> $STREAM_OUTPUT
 		}
 		("folha_de_pagamento") {
 			& $EXEC --action folha_de_pagamento `
@@ -71,8 +71,8 @@ foreach($t in $lista_obj.lista) {
 		}
 		("provisoes") {
 			& "C:\Program Files\7-Zip\7z.exe" x "$(Join-Path $FOLDER_INPUT provisoes.7z)" >> $STREAM_OUTPUT
-			& $EXEC --action provisoes --directory provisoes >> $STREAM_OUTPUT
-			& $EXEC --action provisoes  --output estudo --directory provisoes >> $STREAM_OUTPUT
+			& $EXEC --action provisoes --directory provisoes --ano 2026 --mes 9	>> $STREAM_OUTPUT
+			(& $EXEC --action provisoes  --output estudo --directory provisoes) -replace $output_name_dir, "OUTPUT_COMMON_NAME" >> $STREAM_OUTPUT
 		}
 		("pdc_parseexcel_PA") {
 			& $EXEC --action pdc --pdcvenue PA --pdcaction PARSE_EXCEL --file "$(Join-Path $FOLDER_INPUT PDC "Prestação Contas Alim. Escolar - Out 26.xlsx")" >> $STREAM_OUTPUT
